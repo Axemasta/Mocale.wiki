@@ -1,4 +1,4 @@
-## Install
+# Install
 
 The following packages are available on NuGet:
 
@@ -20,7 +20,7 @@ It is recommended to install the [Mocale.SourceGenerators](https://www.nuget.org
 
 If you want to use the external provider functionality, install the corresponding package for your external storage solution.
 
-## Host Builder
+# Host Builder
 
 Use the host builder extension in your `MauiProgram.cs`:
 ```csharp
@@ -33,7 +33,9 @@ builder
     }
 ```
 
-This method will provide a `MocaleBuilder` which can be used to configure the library. There are a number of builder extensions which you can call
+# Configure MocaleBuilder
+
+The host builder extension provides a `MocaleBuilder` which can be used to configure the library. There are a number of builder extensions which you can call, depending on the features you wish to use some setup calls are mandatory.
 
 ## WithConfiguration
 
@@ -82,3 +84,32 @@ When the localization culture changes, whether this change should be persisted.
 |-------|--------------------------------------------------------------------------------------|
 | true  | When locales change, this value is saved & subsequent sessions will use this culture |
 | false | The default culture is always loaded at app startup                                  |
+
+## UseEmbeddedResources (Local Json Provider)
+
+This method registers the local localization provider for Json files.
+> If you are using local json files, install the [source generator](https://www.nuget.org/packages/Mocale.SourceGenerators/)  so that translation keys are source generated.
+
+The embedded resource provider scans for json files in your app assembly registered as `EmbeddedResource`. The recommended folder for these files is within the Maui `Resources` folder, by default the subfolder `Locales` is used, this can be configured.
+
+It is recommended to add the following csproj `ItemGroup`:
+```xml
+<ItemGroup>
+    <EmbeddedResource Include="Resources\Locales\*.json" />
+</ItemGroup>
+```
+
+Files in this directory should be named according to their language & regions [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) language codes:
+
+For example:
+- `en-GB.json`
+- `en-US.json`
+- `fr-FR.json`
+
+![image](https://github.com/Axemasta/Mocale/assets/33064621/03061703-39c5-4228-8dd2-669ffede9590)
+
+## UseAppResources (Local Resx Provider)
+
+This method registers the local localization provider for Resx files.
+
+TODO
