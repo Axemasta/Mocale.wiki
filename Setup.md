@@ -1,3 +1,27 @@
+## Install
+
+The following packages are available on NuGet:
+
+| Package                                                                                    | NuGet                                                                                                                                                                  |
+|--------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [Mocale](https://www.nuget.org/packages/Mocale/)                                           | [![Mocale NuGet Shield](https://img.shields.io/nuget/v/mocale)](https://www.nuget.org/packages/Mocale/)                                                                |
+| [Mocale.Cache.SQLite](https://www.nuget.org/packages/Mocale.Cache.SQLite/)                 | [![Mocale.Cache.SQLite NuGet Shield](https://img.shields.io/nuget/v/mocale.cache.sqlite)](https://www.nuget.org/packages/Mocale.Cache.SQLite/)                         |
+| [Mocale.Providers.Azure.Blob](https://www.nuget.org/packages/Mocale.Providers.Azure.Blob/) | [![Mocale.Providers.Azure.Blob NuGet Shield](https://img.shields.io/nuget/v/mocale.providers.azure.blob)](https://www.nuget.org/packages/Mocale.Providers.Azure.Blob/) |
+| [Mocale.Providers.GitHub.Raw](https://www.nuget.org/packages/Mocale.Providers.Github.Raw/) | [![Mocale.Providers.GitHub.Raw NuGet Shield](https://img.shields.io/nuget/v/mocale.providers.github.raw)](https://www.nuget.org/packages/Mocale.Providers.Github.Raw/) |
+| [Mocale.SourceGenerators](https://www.nuget.org/packages/Mocale.SourceGenerators/)         | [![Mocale.SourceGenerators NuGet Shield](https://img.shields.io/nuget/v/mocale.sourcegenerators)](https://www.nuget.org/packages/Mocale.SourceGenerators/)             |
+
+The following packages **MUST** be installed:
+- [Mocale](https://www.nuget.org/packages/Mocale/)
+- [Mocale.Cache.SQLite](https://www.nuget.org/packages/Mocale.Cache.SQLite/)   
+
+Currently there is only 1 cache provider and there is no default in memory cache provider therefore the sqlite cache is mandatory.
+
+It is recommended to install the [Mocale.SourceGenerators](https://www.nuget.org/packages/Mocale.SourceGenerators/) package if you are using Json resources.
+
+If you want to use the external provider functionality, install the corresponding package for your external storage solution.
+
+## Host Builder
+
 Use the host builder extension in your `MauiProgram.cs`:
 ```csharp
 var builder = MauiApp.CreateBuilder();
